@@ -23,3 +23,9 @@ void	ft_putstr(char *str)
 		i++;
 	}
 }
+
+void ft_putstr2(char *str) //this one for understanding pointer logic
+{
+	while (*str)
+		write (1, str++, 1);
+}

@@ -41,11 +41,13 @@ char	*ft_strcapitalize(char *str)
 	i = 0;
 	while (str[i])
 	{
-		if (ft_is_lowcase(str[i]) && i == 0)
+		if (i == 0 && ft_is_lowcase(str[i]))
 			str[i] = str[i] - 32;
-		else if (!ft_is_alphanumeric(str[i - 1]) && ft_is_lowcase(str[i]))
+		else if (i > 0 && !ft_is_alphanumeric(str[i - 1])
+			&& ft_is_lowcase(str[i]))
 			str[i] = str[i] - 32;
-		else if (ft_is_uppercase(str[i]))
+		else if (i > 0 && ft_is_alphanumeric(str[i - 1])
+			&& ft_is_uppercase(str[i]))
 			str[i] = str[i] + 32;
 		i++;
 	}
